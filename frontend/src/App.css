@@ -1,0 +1,278 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: #0b1020;
+  color: #e6edf7;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.85rem;
+}
+
+.topbar p {
+  margin: 0.25rem 0 0;
+  color: #94a3b8;
+}
+
+.kpi-box {
+  background: #131c33;
+  border: 1px solid #243254;
+  border-radius: 10px;
+  padding: 0.75rem 1.25rem;
+  text-align: right;
+}
+
+.kpi-box span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.kpi-box strong {
+  font-size: 1.5rem;
+  color: #38bdf8;
+}
+
+.card {
+  background: #131c33;
+  border: 1px solid #243254;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #2d3e66;
+  background: #0c1324;
+  color: #f1f5f9;
+  font-size: 0.92rem;
+}
+
+textarea {
+  resize: vertical;
+  margin-bottom: 0.75rem;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.incident-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.incident-card {
+  border-left: 4px solid #3b82f6;
+}
+
+.incident-card.severity-critical {
+  border-left-color: #ef4444;
+}
+
+.incident-card.severity-high {
+  border-left-color: #f97316;
+}
+
+.incident-card.severity-medium {
+  border-left-color: #eab308;
+}
+
+.incident-card.severity-low {
+  border-left-color: #22c55e;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+.badge-critical { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+.badge-high { background: rgba(249, 115, 22, 0.2); color: #fdba74; }
+.badge-medium { background: rgba(234, 179, 8, 0.2); color: #fde047; }
+.badge-low { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+.badge-breach { background: rgba(225, 29, 72, 0.3); color: #fda4af; }
+
+.service-tag {
+  font-size: 0.85rem;
+  color: #93c5fd;
+}
+
+.status-pill {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+.status-resolved {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+.description {
+  margin: 0.4rem 0 0.85rem;
+  color: #cbd5e1;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #94a3b8;
+  margin-bottom: 0.75rem;
+}
+
+.link-btn {
+  background: transparent;
+  color: #60a5fa;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.82rem;
+}
+
+.link-btn:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.85rem;
+  background: #0c1324;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.timeline li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #1b2744;
+}
+
+.timeline li:last-child {
+  border-bottom: none;
+}
+
+.actions-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.actions-row input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.btn-resolve {
+  background: #16a34a;
+}
+
+.btn-resolve:hover {
+  background: #15803d;
+}
+
+.btn-delete {
+  background: #dc2626;
+}
+
+.btn-delete:hover {
+  background: #b91c1c;
+}
+
+.alert-error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  margin-bottom: 0.85rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: #94a3b8;
+  padding: 2rem;
+}
+
+@media (max-width: 700px) {
+  .form-grid,
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+}
