@@ -1,11 +1,31 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+
+function formatSlaDelta(deadline, status) {
+  if (status === 'Resolved') return 'SLA Met / Closed';
+  const diffMs = new Date(deadline) - Date.now();
+  const absMins = Math.floor(Math.abs(diffMs) / 60000);
+  const hrs = Math.floor(absMins / 60);
+  const mins = absMins % 60;
+  const label = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+  return diffMs >= 0 ? `${label} remaining` : `Overdue by ${label}`;
+}
 
 export default function IncidentCard({ incident, onStatusChange, onDelete }) {
   const [note, setNote] = useState('');
   const [showTimeline, setShowTimeline] = useState(false);
+  const [, setTick] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTick((prev) => prev + 1);
+    }, 30000);
+
+    return () => clearInterval(timer);
+  }, []);
 
   const isBreached =
     incident.status !== 'Resolved' && new Date(incident.slaDeadline) < new Date();
+  const slaCountdown = formatSlaDelta(incident.slaDeadline, incident.status);
 
   const handleTransition = (nextStatus) => {
     onStatusChange(incident._id, { status: nextStatus, note });
@@ -31,7 +51,9 @@ export default function IncidentCard({ incident, onStatusChange, onDelete }) {
       <p className="description">{incident.description}</p>
 
       <div className="meta-row">
-        <small>SLA Target: {new Date(incident.slaDeadline).toLocaleString()}</small>
+        <small>
+          SLA Target: {new Date(incident.slaDeadline).toLocaleString()} ({slaCountdown})
+        </small>
         <button className="link-btn" onClick={() => setShowTimeline(!showTimeline)}>
           {showTimeline ? 'Hide Audit Log' : `Audit Log (${incident.timeline.length})`}
         </button>

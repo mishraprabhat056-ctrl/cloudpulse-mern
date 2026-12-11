@@ -47,7 +47,11 @@ export default function App() {
     loadIncidents();
   };
 
-  const openCount = incidents.filter((i) => i.status !== 'Resolved').length;
+  const openIncidents = incidents.filter((i) => i.status !== 'Resolved');
+  const criticalOpen = openIncidents.filter((i) => i.severity === 'Critical').length;
+  const breachedCount = openIncidents.filter(
+    (i) => new Date(i.slaDeadline) < new Date()
+  ).length;
 
   return (
     <div className="container">
@@ -56,9 +60,19 @@ export default function App() {
           <h1>CloudPulse</h1>
           <p>Cloud Infrastructure Incident & SLA Tracker</p>
         </div>
-        <div className="kpi-box">
-          <span>Active Incidents</span>
-          <strong>{openCount}</strong>
+        <div className="kpi-group">
+          <div className="kpi-box">
+            <span>Active Incidents</span>
+            <strong>{openIncidents.length}</strong>
+          </div>
+          <div className="kpi-box kpi-critical">
+            <span>Critical Open</span>
+            <strong>{criticalOpen}</strong>
+          </div>
+          <div className="kpi-box kpi-breach">
+            <span>SLA Breached</span>
+            <strong>{breachedCount}</strong>
+          </div>
         </div>
       </header>
 
