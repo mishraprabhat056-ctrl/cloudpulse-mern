@@ -50,6 +50,10 @@ cloudpulse-mern/
 │   └── incident-card.png
 ├── .gitignore
 └── README.md
+
+
+---
+
 REST API Endpoints:
 
 GET /api/health — Service health check
@@ -62,7 +66,7 @@ PATCH /api/incidents/:id/status — Update incident status and append a timeline
 
 DELETE /api/incidents/:id — Remove an incident record
 
-5. Setup and Installation Instructions
+# 5. Setup and Installation Instructions
 Prerequisites
 Node.js (LTS)
 
@@ -91,7 +95,10 @@ Install frontend dependencies:
 Bash
 cd ../frontend
 npm install
-6. Instructions to Run the Application
+
+---
+
+# 6. Instructions to Run the Application
 Start the Backend API (from backend/):
 
 Bash
@@ -108,15 +115,22 @@ Run Backend Integration Tests (with the backend server running, from backend/):
 
 Bash
 npm test
-7. Screenshots or a Short Demonstration
+
+---
+ 
+# 7. Screenshots or a Short Demonstration
 CloudPulse Dashboard & Incident Creation Form:
 
 Incident Card, SLA Target & Audit Log:
 
-8. AI Development Experience
+---
+
+# 8. AI Development Experience
 During development, I used the Code0 VS Code Extension (frigga.code0) as an engineering assistant to scaffold backend and frontend modules, design schemas and API calls, refine UI state and live SLA countdown logic, and troubleshoot runtime issues. Rather than accepting generated code blindly, I independently reviewed and verified every module against live MongoDB Atlas persistence, API responses, integration tests, and browser workflows.
 
-9. Specific Tasks Using Code0
+---
+
+# 9. Specific Tasks Using Code0
 Mongoose Schema & Automated SLA Hook (backend/src/models/Incident.js)
 
 How Code0 helped: Assisted in structuring the Incident schema with service, severity, and status enums, an embedded timeline subdocument array, and a pre('save') hook to assign slaDeadline and initial timeline history on creation.
