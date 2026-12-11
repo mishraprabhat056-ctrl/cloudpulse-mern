@@ -50,7 +50,7 @@ cloudpulse-mern/
 │   └── incident-card.png
 ├── .gitignore
 └── README.md
-
+```
 
 **REST API Endpoints:**
 - `GET /api/health` — Service health check
